@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aleva - AI Workout Generator & Hourglass Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts for Playfair Display (Headings) and Manrope (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #000000;
+            color: #E2E8F0;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .text-aleva-pink {
+            color: #FF69B4; /* A vibrant dark pink */
+        }
+        .bg-aleva-pink {
+            background-color: #FF69B4;
+        }
+
+        /* Dynamic button styles */
+        .btn-primary {
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            color: white;
+            transition: all 0.3s;
+            transform: scale(1);
+            background: linear-gradient(135deg, #8A2BE2 0%, #FF69B4 50%, #FF1493 100%);
+            min-width: 150px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+            background: linear-gradient(135deg, #9B30FF 0%, #FF69B4 50%, #FF1493 100%);
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            border: 2px solid #FF69B4;
+            color: #FF69B4;
+            transition: all 0.3s;
+            transform: scale(1);
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.1) 0%, rgba(138, 43, 226, 0.1) 100%);
+            min-width: 150px;
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-secondary:hover {
+            border-color: white;
+            color: white;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.2) 0%, rgba(138, 43, 226, 0.2) 100%);
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Navigation button styles */
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            border-radius: 9999px;
+            color: #D1D5DB;
+            transition: all 0.3s;
+            transform: scale(1);
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.1) 0%, rgba(138, 43, 226, 0.1) 100%);
+            border: 1px solid rgba(255, 105, 180, 0.2);
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+        .nav-btn:hover {
+            color: white;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.2) 0%, rgba(138, 43, 226, 0.2) 100%);
+            border-color: rgba(255, 105, 180, 0.5);
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Legacy button styles - keeping for compatibility */
+        .btn-gradient {
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            color: white;
+            transition: all 0.3s;
+            background: linear-gradient(90deg, #8A2BE2 0%, #FF69B4 100%);
+            min-width: 150px;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+        }
+
+        .btn-outline {
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            border: 2px solid white;
+            color: white;
+            transition: all 0.3s;
+            background-color: transparent;
+            min-width: 150px;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-outline:hover {
+            border-color: #FF69B4;
+            color: #FF69B4;
+            transform: scale(1.05);
+        }
+
+        .card-glow {
+            border: 1px solid #FF69B4;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+            background: linear-gradient(145deg, rgba(255, 105, 180, 0.1) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(255, 105, 180, 0.1) 100%);
+        }
+        .faq-item input[type="checkbox"] {
+            display: none;
+        }
+        .faq-item input[type="checkbox"]:checked ~ .faq-content {
+            max-height: 200px;
+            padding-top: 1rem;
+            opacity: 1;
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out, opacity 0.3s ease-in;
+            opacity: 0;
+        }
+        /* Styles for the review slider */
+        .reviews-carousel-container {
+            position: relative;
+            overflow: hidden;
+            padding: 1rem 0;
+        }
+        .reviews-slide {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 2rem;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .reviews-slide.active {
+            opacity: 1;
+            position: relative;
+        }
+        .review-card {
+            width: 100%;
+            margin: 0;
+        }
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #4B5563;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .slider-dot.active {
+            background-color: #FF69B4;
+        }
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 105, 180, 0.2);
+            border: 2px solid #FF69B4;
+            color: #FF69B4;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .slider-arrow:hover {
+            background: rgba(255, 105, 180, 0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .slider-arrow.prev {
+            left: 1rem;
+        }
+        .slider-arrow.next {
+            right: 1rem;
+        }
+        @media (max-width: 768px) {
+            .reviews-slide {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 1fr);
+                gap: 1.5rem;
+            }
+            .slider-arrow {
+                width: 35px;
+                height: 35px;
+            }
+        }
+        /* Mobile navigation styles */
+        .mobile-nav-btn {
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            color: white;
+            transition: all 0.3s;
+            transform: scale(1);
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.2) 0%, rgba(138, 43, 226, 0.2) 100%);
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            min-width: 200px;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .mobile-nav-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.3) 0%, rgba(138, 43, 226, 0.3) 100%);
+            border-color: rgba(255, 105, 180, 0.6);
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Mobile menu animation */
+        #mobile-menu {
+            transition: opacity 0.3s ease-in-out;
+        }
+        #mobile-menu.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #mobile-menu:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+
+    <!-- Header -->
+    <header class="p-6 md:p-8 flex justify-between items-center z-10 sticky top-0 bg-black/80 backdrop-blur-sm">
+        <div class="flex items-center space-x-3">
+            <img src="ALEVA LOGO.png" alt="Aleva Logo" class="w-10 h-10">
+            <div class="text-3xl font-bold text-aleva-pink">Aleva</div>
+        </div>
+        <nav class="hidden md:flex space-x-4">
+            <a href="#aleva-ai" class="nav-btn">Features</a>
+            <a href="#reviews" class="nav-btn">Reviews</a>
+            <a href="#pricing" class="nav-btn">Pricing</a>
+        </nav>
+        <div class="md:hidden">
+            <button id="mobile-menu-btn" class="text-white hover:text-aleva-pink transition-colors">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <a href="#pricing" class="btn-primary">Get Started</a>
+    </header>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-50 hidden">
+        <div class="flex justify-end p-6">
+            <button id="close-menu-btn" class="text-white hover:text-aleva-pink transition-colors">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <div class="flex flex-col items-center justify-center space-y-8 h-full">
+            <a href="#aleva-ai" class="mobile-nav-btn">Features</a>
+            <a href="#reviews" class="mobile-nav-btn">Reviews</a>
+            <a href="#pricing" class="mobile-nav-btn">Pricing</a>
+            <a href="#pricing" class="btn-primary">Get Started</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center p-6 md:p-12 text-center overflow-hidden">
+        <div class="absolute inset-0">
+            <!-- Background gradient effect -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-aleva-pink rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-aleva-pink rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight tracking-tight">
+                Your <span class="text-aleva-pink">Personalized</span> Workout Journey Starts Here
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+                Two powerful tools. One complete solution. The Aleva Transformation Bundle combines Aleva AI, your personal AI-powered fitness coach, with the 4-Week Hourglass Workout Plan—giving you everything you need to slim your waist, strengthen your core, and feel confident in your own skin.
+            </p>
+            <a href="#pricing" class="btn-primary">Discover Your Path</a>
+        </div>
+    </section>
+
+    <!-- ALEVA AI Main Feature Section -->
+    <section id="aleva-ai" class="py-16 md:py-24 p-6 md:p-12">
+        <div class="container mx-auto max-w-6xl px-6 md:px-12">
+            <h2 class="text-4xl font-bold text-center mb-4 text-aleva-pink">Features</h2>
+            <p class="text-center text-lg text-gray-400 mb-16 max-w-2xl mx-auto">
+                Smart, personalized workouts designed to transform your body and boost your confidence.
+            </p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature Card 1: AI Customization -->
+                <div class="bg-gray-900 rounded-2xl p-8 card-glow text-center flex flex-col items-center">
+                    <div class="text-4xl text-aleva-pink mb-4"><i class="fas fa-brain"></i></div>
+                    <h3 class="text-2xl font-semibold mb-2">Smart, Personalized Workouts</h3>
+                    <p class="text-gray-400">
+                        Adaptive AI workouts designed for your body, goals, and fitness level.
+                    </p>
+                </div>
+                <!-- Feature Card 2: Progress Tracking -->
+                <div class="bg-gray-900 rounded-2xl p-8 card-glow text-center flex flex-col items-center">
+                    <div class="text-4xl text-aleva-pink mb-4"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="text-2xl font-semibold mb-2">Track Your Progress</h3>
+                    <p class="text-gray-400">
+                        Use the built-in calendar & tracker to see real results over time.
+                    </p>
+                </div>
+                <!-- Feature Card 3: Nutritional Guidance -->
+                <div class="bg-gray-900 rounded-2xl p-8 card-glow text-center flex flex-col items-center">
+                    <div class="text-4xl text-aleva-pink mb-4"><i class="fas fa-apple-alt"></i></div>
+                    <h3 class="text-2xl font-semibold mb-2">Fuel Your Transformation</h3>
+                    <p class="text-gray-400">
+                        7-day meal plans & bloat-busting nutrition tips tailored to you.
+                    </p>
+                </div>
+                <!-- Feature Card 4: Video Demonstrations -->
+                <div class="bg-gray-900 rounded-2xl p-8 card-glow text-center flex flex-col items-center">
+                    <div class="text-4xl text-aleva-pink mb-4"><i class="fas fa-video"></i></div>
+                    <h3 class="text-2xl font-semibold mb-2">Guided Exercises</h3>
+                    <p class="text-gray-400">
+                        Follow step-by-step video demonstrations to perfect your form.
+                    </p>
+                </div>
+                <!-- Feature Card 5: Community & Support -->
+                <div class="bg-gray-900 rounded-2xl p-8 card-glow text-center flex flex-col items-center">
+                    <div class="text-4xl text-aleva-pink mb-4"><i class="fas fa-users"></i></div>
+                    <h3 class="text-2xl font-semibold mb-2">Join the Movement</h3>
+                    <p class="text-gray-400">
+                        Stay motivated with a proven 4-week plan designed for women.
+                    </p>
+                </div>
+                <!-- Feature Card 6: AI-Powered Adaptation -->
+                <div class="bg-gray-900 rounded-2xl p-8 card-glow text-center flex flex-col items-center">
+                    <div class="text-4xl text-aleva-pink mb-4"><i class="fas fa-sync-alt"></i></div>
+                    <h3 class="text-2xl font-semibold mb-2">Always Evolving</h3>
+                    <p class="text-gray-400">
+                        Your AI coach adjusts plans based on your progress—never hit a plateau.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-16 md:py-24 p-6 md:p-12 bg-gray-900">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-8 text-white">About</h2>
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-3xl font-bold mb-6 text-aleva-pink">Unleash Your Potential with Aleva</h3>
+                <p class="text-lg text-gray-300 mb-6">
+                    This isn't another generic workout guide. With Aleva, you get AI-driven personalization and a tested, hourglass-focused routine that work together to deliver noticeable results—fast.
+                </p>
+                <p class="text-lg text-gray-300">
+                    No gym. No equipment. Just 10–15 minutes a day.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section (2x2 Grid with Auto-sliding) -->
+    <section id="reviews" class="py-16 md:py-24 p-6 md:p-12 bg-gray-900">
+        <div class="container mx-auto max-w-6xl px-6 md:px-12">
+            <h2 class="text-4xl font-bold text-center mb-16 text-white">What Our Customers Say</h2>
+            <div class="reviews-carousel-container">
+                <!-- Navigation Arrows -->
+                <button class="slider-arrow prev" onclick="changeSlide(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-arrow next" onclick="changeSlide(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <!-- First Slide: Reviews 1-4 (2x2 grid) -->
+                <div class="reviews-slide active">
+                    <!-- Review 1 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "In just 10 days, I noticed my waistline slimming—so motivating!" – Melissa
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=M" alt="Reviewer 1" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Melissa</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "Simple routine, big results—my core has never felt stronger!" – Liza P.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=L.P." alt="Reviewer 2" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Liza P.</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 3 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "Aleva's AI makes workouts feel like they were made just for me." – Sarah K.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=S.K." alt="Reviewer 3" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Sarah K.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 4 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "I love how the plan adapts and the exercises fit perfectly into my busy life." – Maria P.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=M.P." alt="Reviewer 4" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Maria P.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second Slide: Reviews 5-8 (2x2 grid) -->
+                <div class="reviews-slide">
+                    <!-- Review 5 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "I finally feel like I'm following a plan that's made for my body." – Ashley M.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=A.M." alt="Reviewer 5" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Ashley M.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 6 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "The AI guidance is like having a personal trainer on call 24/7." – Hannah R.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=H.R." alt="Reviewer 6" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Hannah R.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 7 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "The hourglass routine is short but intense—perfect for my schedule." – Clara V.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=C.V." alt="Reviewer 7" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Clara V.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 8 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "I've tried so many programs, but this one actually delivers results." – Emily T.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=E.T." alt="Reviewer 8" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Emily T.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Third Slide: Reviews 9-12 (2x2 grid) -->
+                <div class="reviews-slide">
+                    <!-- Review 9 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "This program transformed my fitness journey completely. I'm stronger than ever!" – Jessica L.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=J.L." alt="Reviewer 9" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Jessica L.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 10 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "The nutrition tips helped me break through my plateau. Amazing results!" – Rachel G.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=R.G." alt="Reviewer 10" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Rachel G.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 11 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "Finally found a workout plan that fits my busy lifestyle perfectly!" – Nicole B.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=N.B." alt="Reviewer 11" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Nicole B.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 12 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "The progress tracking keeps me motivated. I can see real changes happening!" – Danielle K.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=D.K." alt="Reviewer 12" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Danielle K.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fourth Slide: Reviews 13-16 (2x2 grid) -->
+                <div class="reviews-slide">
+                    <!-- Review 13 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "The meal plans are delicious and easy to follow. I've never felt better!" – Stephanie M.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=S.M." alt="Reviewer 13" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Stephanie M.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 14 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "I love how the AI adapts to my progress. It's like having a personal trainer!" – Amanda R.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=A.R." alt="Reviewer 14" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Amanda R.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 15 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "The video demonstrations are perfect. I always know I'm doing exercises correctly!" – Lisa T.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=L.T." alt="Reviewer 15" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Lisa T.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 16 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "This program gave me the confidence I needed. I'm so grateful for Aleva!" – Michelle K.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=M.K." alt="Reviewer 16" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Michelle K.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fifth Slide: Reviews 17-20 (2x2 grid) -->
+                <div class="reviews-slide">
+                    <!-- Review 17 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "The progress tracker is amazing. I can see my improvements every week!" – Jennifer W.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=J.W." alt="Reviewer 17" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Jennifer W.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 18 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "No more guessing what to do. Aleva has it all figured out for me!" – Christina P.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=C.P." alt="Reviewer 18" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Christina P.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 19 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "The hourglass routine is exactly what I needed. I'm seeing results fast!" – Victoria L.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=V.L." alt="Reviewer 19" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Victoria L.</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 20 -->
+                    <div class="bg-black rounded-2xl p-8 card-glow flex flex-col items-center text-center review-card">
+                        <div class="flex text-aleva-pink mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="italic text-gray-300 mb-6">
+                            "Best investment I've made in my health. The AI is incredibly smart!" – Rebecca S.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FF69B4/000000?text=R.S." alt="Reviewer 20" class="w-12 h-12 rounded-full border-2 border-aleva-pink">
+                            <span class="font-semibold text-white">Rebecca S.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Dots -->
+                <div class="slider-nav">
+                    <div class="slider-dot active" onclick="goToSlide(0)"></div>
+                    <div class="slider-dot" onclick="goToSlide(1)"></div>
+                    <div class="slider-dot" onclick="goToSlide(2)"></div>
+                    <div class="slider-dot" onclick="goToSlide(3)"></div>
+                    <div class="slider-dot" onclick="goToSlide(4)"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing/Payment Section -->
+    <section id="pricing" class="py-16 md:py-24 p-6 md:p-12">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16 text-white">Get Started Today</h2>
+            <div class="flex justify-center">
+                <!-- Pricing Card for the bundle -->
+                <div class="w-full max-w-sm bg-gray-900 rounded-3xl p-8 card-glow text-center">
+                    <h3 class="text-3xl font-bold text-aleva-pink mb-4">The Aleva Transformation Bundle</h3>
+                    <p class="text-gray-400 text-lg mb-6">One-Time Payment – $15.00</p>
+                    <ul class="text-left space-y-3 mb-8 text-gray-300">
+                        <li><i class="fas fa-check-circle text-aleva-pink mr-2"></i> Lifetime access to Aleva AI (works on phone or web)</li>
+                        <li><i class="fas fa-check-circle text-aleva-pink mr-2"></i> 4-Week Hourglass Body Plan (PDF)</li>
+                        <li><i class="fas fa-check-circle text-aleva-pink mr-2"></i> Adaptive workout & nutrition plans</li>
+                        <li><i class="fas fa-check-circle text-aleva-pink mr-2"></i> Progress tracker & printable calendar</li>
+                        <li><i class="fas fa-check-circle text-aleva-pink mr-2"></i> Video demonstrations</li>
+                        <li><i class="fas fa-check-circle text-aleva-pink mr-2"></i> No subscriptions. No upsells.</li>
+                    </ul>
+                    <button class="w-full btn-primary">Unlock Your Transformation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 md:py-24 p-6 md:p-12">
+        <div class="container mx-auto max-w-3xl">
+            <h2 class="text-4xl font-bold text-center mb-12 text-aleva-pink">FAQ</h2>
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden faq-item card-glow">
+                    <label for="faq1" class="flex justify-between items-center p-6 cursor-pointer text-xl font-semibold">
+                        <span>What is included in the Aleva Bundle?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300"></i>
+                    </label>
+                    <input type="checkbox" id="faq1">
+                    <div class="faq-content p-6 pt-0 text-gray-400">
+                        <p>
+                            You'll receive lifetime access to Aleva AI—your personal fitness & nutrition coach—and the full 4-week Hourglass Workout Plan PDF with progress tracker, calendar, and video demonstrations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden faq-item card-glow">
+                    <label for="faq2" class="flex justify-between items-center p-6 cursor-pointer text-xl font-semibold">
+                        <span>Is the program suitable for beginners?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300"></i>
+                    </label>
+                    <input type="checkbox" id="faq2">
+                    <div class="faq-content p-6 pt-0 text-gray-400">
+                        <p>
+                            Yes! Both the AI plans and the 4-week routine are designed for all levels, with modifications if you're just starting out.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden faq-item card-glow">
+                    <label for="faq3" class="flex justify-between items-center p-6 cursor-pointer text-xl font-semibold">
+                        <span>How is the workout plan delivered?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300"></i>
+                    </label>
+                    <input type="checkbox" id="faq3">
+                    <div class="faq-content p-6 pt-0 text-gray-400">
+                        <p>
+                            You'll get instant access via a downloadable PDF and a private link to Aleva AI. Works on phone, tablet, or computer.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 p-8 md:p-12 text-gray-400 text-center">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+                <div class="text-2xl font-bold text-aleva-pink">Aleva</div>
+                <div class="flex space-x-6 text-xl">
+                    <a href="#" class="hover:text-aleva-pink"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-aleva-pink"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-aleva-pink"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8">
+                <p>&copy; 2024 Aleva. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Close mobile menu when clicking on navigation links
+        document.querySelectorAll('.mobile-nav-btn').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // FAQ accordion functionality (visuals handled by CSS)
+        document.querySelectorAll('.faq-item label').forEach(label => {
+            label.addEventListener('click', () => {
+                const icon = label.querySelector('i');
+                const checkbox = label.parentNode.querySelector('input[type="checkbox"]');
+                if (checkbox.checked) {
+                    icon.classList.remove('rotate-180');
+                } else {
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // Reviews slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.reviews-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const totalSlides = slides.length;
+
+        function showSlide(slideIndex) {
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Remove active class from all dots
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            // Show current slide and activate corresponding dot
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            showSlide(currentSlide);
+        }
+
+        // Initialize first slide
+        showSlide(0);
+    </script>
+</body>
+</html>
